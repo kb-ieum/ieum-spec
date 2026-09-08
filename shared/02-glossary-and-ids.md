@@ -8,7 +8,7 @@
 |---|---|---|
 | `FR-<액터>-<도메인>-<번호>` | 기능 요구사항. 액터: `C`(공통)/`S`(시니어) | `FR-S-FIN-04` |
 | `NFR-<도메인>-<번호>` | 비기능. 도메인: `ACC`/`PERF` (**`SEC` 없음**) | `NFR-ACC-01` |
-| `S-<이름>` | 화면 ID — ★ **FE 내부 표기다. API 계약에는 나오지 않는다** | `S-EXEC-CONFIRM` |
+| `S-<이름>` | 화면 ID — ★ **FE 내부 표기다. API 계약에는 나오지 않는다** | `S-TASK-SLOT` |
 | `action_id` | `next{kind:"action"}`의 `id`. 업무 단계와 게이트가 같은 네임스페이스 | `FIN_04_TRANSFER` · `SELF_AUTH` |
 | 필드 키 | **영문 스네이크.** 카탈로그는 `shared/06-actions-and-fields.md` 2-1절 | `recipient` · `amount` |
 | 필드 타입 | 소문자. `ACTION_MASTER.field_schema[].type` | `money` · `ref` · `place` |
@@ -93,7 +93,7 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 
 ---
 
-## 3. 화면 ID 25개
+## 3. 화면 ID 24개
 
 | ID | 이름 | 라우트 | 레인 |
 |---|---|---|---|
@@ -113,7 +113,6 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 | `S-LOGOUT-CONFIRM` | 로그아웃 확인 (다이얼로그) | — | F2 |
 | `S-INQUIRY-RESULT` | 조회 결과 (계좌/카드/보험 공용) | `/inquiry` | F2 |
 | `S-FAVORITE-MANAGE` | 즐겨찾는 수취인 관리 | `/settings/favorites` | F2 |
-| `S-EXEC-CONFIRM` | 실행 전 확인 | `/talk/confirm` | **F1** |
 | `S-VISIT-PACKAGE` | 방문 패키지 안내 | `/visit-package` | F2 |
 | `S-RESERVATION-DETAIL` | 예약 확인·수정·신청 | `/reservations/draft` | F2 |
 | `S-BRANCH-SELECT` | 지점 선택 | `/reservations/draft/branch` | F2 |
@@ -179,8 +178,8 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 | LLM `safety_category` | `normal` · `out_of_scope` · `crisis` |
 | `ACTION_PROGRESS.result` | `success` · `fail` |
 | `LIFE_SCHEDULE.source` | `auto` · `manual` |
-| `stt_meta.input_method` | `voice` · `text` |
-| `field.filled_via` | `voice` · `touch` · `text` · `null` |
+| `stt_meta.input_method` | `voice` (★ 텍스트 입력 경로가 없어 다른 값은 나오지 않는다) |
+| `field.filled_via` | `voice` · `touch` · `null` (🔲 `text` 는 텍스트 입력 폐지로 미사용 — BE 확인 필요) |
 | `ACTION_MASTER.family` | `GATE` · `TASK_STEP` (서버 내부 — 와이어에 안 나감) |
 | `ACTION_MASTER.failure_mode` | `sync_4xx` · `envelope` |
 | `ACTION_MASTER.feasible` | `Y` · `N` (`N`이면 대면 판정 + 클라이언트에 안 내려감) |

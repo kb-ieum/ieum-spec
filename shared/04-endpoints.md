@@ -312,7 +312,7 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
   "stt_meta": {
     "confidence": 0.82,              // OS 인식기 신뢰도. 없으면 null
     "retry_count": 0,                // 이 발화 전까지의 인식 실패 횟수
-    "input_method": "voice" } }      // "voice" | "text"
+    "input_method": "voice" } }      // ★ 항상 "voice" — 텍스트 입력 경로가 없다
 // 202
 { "session_id": "cs_...", "request_id": "rq_...", "poll_after_ms": 500 }
 ```
@@ -320,7 +320,8 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
   때마다 앱을 재배포해야 한다.
 - **`retry_count`는 클라이언트만 아는 값.** 서버가 오디오를 보지 못하므로 인식 실패 판정이
   클라이언트에 있고, 그 횟수가 `FR-C-CHN-02` 점수의 실시간 신호로 쓰인다.
-- `input_method: "text"` = 3회 연속 인식 실패 후 터치 전환 (`NFR-ACC-01`).
+- `input_method` 는 `"voice"` 하나뿐이다. **인식 실패는 되묻기로만 처리하고 텍스트 입력으로
+  전환하지 않는다**(`NFR-ACC-01`) — 클라이언트가 `"text"` 를 만들어 보내는 경로가 없다.
 
 #### `GET /conversations/messages/{request_id}` — 폴링
 ```jsonc
@@ -345,7 +346,6 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
 | 경로 | 엔드포인트 | `filled_via` |
 |---|---|---|
 | 화면 입력 | `PATCH /actions/{action_progress_id}/fields` (3-B절) | `"touch"` |
-| 화면 텍스트 입력 (인식 실패 폴백) | 같음 | `"text"` |
 
 ★ **발화로 필드 값을 바꾸는 경로는 없다.** action이 열려 있는 동안 마이크는 닫히고
 (`voice_confirm` 예외는 아래), 값 수정은 화면에서만 한다. LLM 출력의 `slot_updates`는
@@ -747,7 +747,7 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
 | `S-LOGOUT-CONFIRM` | `/auth/logout` |
 | `S-INQUIRY-RESULT` | 대화 응답의 `next.data` — 또는 `/accounts`·`/cards`·`/insurances` 직접 |
 | `S-FAVORITE-MANAGE` | `/favorites` (GET/POST/DELETE) |
-| `S-EXEC-CONFIRM` | `/actions/{id}/complete` |
+| `S-TASK-SLOT`(실행 전 확인 상태) | `/actions/{id}/complete` |
 | `S-VISIT-PACKAGE` | 대화 응답의 `next.data` |
 | `S-RESERVATION-DETAIL` | `/reservations/draft` (GET/PATCH), `/reservations` (POST) |
 | `S-BRANCH-SELECT` | `/branches?lat=&lng=`, `/actions/{id}/complete` |
