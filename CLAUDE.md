@@ -32,7 +32,7 @@
 | `02-glossary-and-ids.md` | `10-glossary.md` |
 | `03-api-contract.md` · `04-endpoints.md` | `09-api-spec.md` |
 | `05-next-data-schemas.md` | `09-api-spec.md` · `05-conversation-design.md` |
-| `06-domain-rules.md` | `02-requirements.md` · `07-data-pipeline.md` |
+| `06-actions-and-fields.md` | `02-requirements.md` · `05-conversation-design.md` |
 | `07-constants.md` | 여러 페이지에 흩어져 있다 — 수치의 정본은 `shared/07`이다 |
 | `08-scope-and-mocks.md` | `09-api-spec.md`의 "범위 밖 · 축소 구현" 콜아웃 |
 | `09-policies.md` | `03-policy.md` |

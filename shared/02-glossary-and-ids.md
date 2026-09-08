@@ -10,7 +10,7 @@
 | `NFR-<도메인>-<번호>` | 비기능. 도메인: `ACC`/`PERF` (**`SEC` 없음**) | `NFR-ACC-01` |
 | `S-<이름>` | 화면 ID — ★ **FE 내부 표기다. API 계약에는 나오지 않는다** | `S-EXEC-CONFIRM` |
 | `action_id` | `next{kind:"action"}`의 `id`. 업무 단계와 게이트가 같은 네임스페이스 | `FIN_04_TRANSFER` · `SELF_AUTH` |
-| 필드 키 | **영문 스네이크.** 카탈로그는 `shared/06-domain-rules.md` 2-1절 | `recipient` · `amount` |
+| 필드 키 | **영문 스네이크.** 카탈로그는 `shared/06-actions-and-fields.md` 2-1절 | `recipient` · `amount` |
 | 필드 타입 | 소문자. `ACTION_MASTER.field_schema[].type` | `money` · `ref` · `place` |
 | 🔲 | **아직 안 정해진 것.** 임의로 채우지 말 것 | |
 
@@ -289,7 +289,7 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 | 상태값 한글 (`대기`/`완료`/`예약`) | 영문 스네이크 (`pending`/`completed`/`reserved`) |
 | `S-VISIT-SUGGEST-CONFIRM` | `S-RESERVATION-DETAIL` |
 | `S-HOME-GUARDIAN`, `S-SIGNUP-ROLE`, `S-INST-*` | **삭제** (보호자 앱·기관 콘솔 폐기) |
-| `FR-S-CONV-02` (의도 감지) | FR에서 제거 — 공통 파이프라인이라 `shared/06-domain-rules.md`로 이동 |
+| `FR-S-CONV-02` (의도 감지) | FR에서 제거 — 공통 파이프라인이라 `shared/06-actions-and-fields.md`로 이동 |
 | `FR-I-*` (기관 담당자) | 삭제 → `FR-C-VISIT-01` 마스터 데이터 |
 | `FR-G-*` (보호자 액터) | `FR-S-GRD-01~03` (연락처로 축소) |
 | `FR-S-LIFE-03` | 삭제 (범위 제외) |

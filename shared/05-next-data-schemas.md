@@ -84,7 +84,7 @@
   복제하지 않고도 "무엇이 필요한지"를 이 응답만 보고 안다.**
 - `display`는 서버가 포맷한 문자열, `value`는 원값. 화면은 `display`를 그리고 갱신 요청에는
   `value`를 싣는다.
-- **필드 키는 영문**이다. 카탈로그의 단일 출처는 `shared/06-domain-rules.md` 2-1절.
+- **필드 키는 영문**이다. 카탈로그의 단일 출처는 `shared/06-actions-and-fields.md` 2-1절.
 - `summary`는 **읽기 전용 표시값**이다(`[{label,value}]`). `PLACE_SEARCH`의 후보 목록처럼
   서버가 만들어 내려보내는 데이터도 여기 실린다.
 
