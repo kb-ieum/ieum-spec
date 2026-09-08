@@ -118,11 +118,16 @@ SubjectPublicKeyInfo(DER)를 Base64URL(패딩 없음)로 인코딩한 값 — 1-
 
 #### `POST /auth/biometric/challenges` — 생체 challenge 발급(공용) · `FR-C-AUTH-05`
 ```jsonc
-// 요청 { "purpose": "LOGIN" }        // LOGIN | STEP_UP | SELF_AUTH
+// LOGIN | STEP_UP
+{ "purpose": "LOGIN" }
+// SELF_AUTH — 실행할 action에 귀속
+{ "purpose": "SELF_AUTH", "action_progress_id": "ap_..." }
 // 200  { "challenge_id": "ch_...", "challenge": "Base64URL 32바이트", "expires_in": 60 }
 ```
 로그인(`LOGIN`)·민감정보 재인증(`STEP_UP`, 1-4절)·업무 단계 본인확인(`SELF_AUTH`)이
-같은 엔드포인트를 `purpose`로만 구분해 쓴다 — 발급 로직이 셋 다 동일해서 나누지 않았다.
+같은 엔드포인트를 `purpose`로 구분해 쓴다 — 발급 로직이 셋 다 동일해서 나누지 않았다.
+`purpose=SELF_AUTH`이면 `action_progress_id`가 필수이며, challenge를 해당 action에 귀속한다.
+`LOGIN`·`STEP_UP`에는 `action_progress_id`를 보내지 않는다.
 `challenge_id`는 아래 두 엔드포인트에 그대로 되돌려준다. **60초·1회용.**
 
 ★ 옛 `POST /auth/login/biometric/challenge`(로그인 전용, 본문 없음, `challenge_id` 없음)를
@@ -411,8 +416,17 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
 
 ```jsonc
 요청  { }                                  // persist:false 필드는 여기서만 전달
-      { "secret": "1234" }                 // SELF_AUTH의 PIN — 저장되지 않는다
+// SELF_AUTH — PIN
+      { "method": "PIN", "secret": "1234" }
+// SELF_AUTH — 생체
+      { "method": "BIOMETRIC", "challenge_id": "ch_...", "signature": "..." }
 ```
+
+`SELF_AUTH`의 `secret`·`challenge_id`·`signature`는 검증에만 사용하고 저장하거나 로그에
+남기지 않는다. 생체 제출에서는 challenge의 사용자·기기·목적뿐 아니라 귀속된
+`action_progress_id`와 요청 경로의 `{action_progress_id}`가 같은지도 확인한다. 불일치,
+만료, 재사용 및 서명 오류는 모두 `401 AUTH_FAILED`다. challenge는 검증 성공·실패와
+관계없이 제출 시 한 번 소비한다.
 
 **응답 계열은 `ACTION_MASTER.failure_mode`가 결정한다** — 같은 엔드포인트라도 `action_id`가
 정해지면 형태가 하나로 고정되므로 *"같은 엔드포인트가 상황에 따라 형태를 바꾸지 않는다"*

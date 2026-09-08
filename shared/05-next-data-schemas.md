@@ -62,7 +62,7 @@
         "options": ["BIOMETRIC", "PIN"],           // 이 기기에 등록된 수단. 앞이 우선
         "value": null, "required": true },
       { "key": "secret", "label": "", "type": "secret",
-        "value": null, "required": true }          // ★ 저장되지 않는다 (persist:false)
+        "value": null, "required": false }         // PIN 선택 시 complete 요청에만 필수. 저장 안 함
     ],
     "submit_label": "네, 보낼게요",
     "cancel_label": "아니요"
@@ -70,11 +70,27 @@
 }
 ```
 
-> 🔲 **`method: "BIOMETRIC"`일 때 `fields`가 어떤 모양인지는 아직 미정이다.** 위 예시의
-> `secret`(type `secret`) 필드는 PIN 기준이고, 생체는 `challenge_id`+`signature` 두 값이
-> 필요해 지금 스키마로는 못 담는다(`POST /auth/biometric/challenges`로 발급받은
-> `challenge_id`, `shared/04-endpoints.md` 1-3절). BE·FE 합의 전까지 지어내지 않는다 —
-> FE 이슈 [`kb-algorithm-study/ieum-mobile-app#16`](https://github.com/kb-algorithm-study/ieum-mobile-app/issues/16).
+`SELF_AUTH` 제출은 선택한 인증 방식에 따라 다음처럼 갈린다. 세 값 모두
+`ACTION_PROGRESS.field_values`에 저장하지 않는 일회성 입력이다.
+
+```jsonc
+// PIN
+{ "method": "PIN", "secret": "1234" }
+
+// 생체
+{ "method": "BIOMETRIC", "challenge_id": "ch_...", "signature": "Base64URL 서명값" }
+```
+
+생체 challenge 발급 시에는 실행 대상과 연결한다.
+
+```jsonc
+{ "purpose": "SELF_AUTH", "action_progress_id": "ap_..." }
+```
+
+`method=PIN`이면 `secret`, `method=BIOMETRIC`이면 `challenge_id`와 `signature`가 필수다.
+생체 입력은 `fields`에 미리 채우거나 PATCH하지 않고 OS 생체 프롬프트 완료 후
+`POST /actions/{action_progress_id}/complete`에만 전달한다. 상세 발급·검증 계약은
+`shared/04-endpoints.md` 1-3절·3-B절을 따른다.
 
 ### 1-1. `fields` 배열이 이 구조의 핵심이다
 
@@ -105,8 +121,8 @@
 ★ **`type`은 값의 성격을 말하는 것이지 화면을 지시하는 게 아니다.** 난이도 열은 CHN-01
 계산에 쓰인다 (`shared/07-constants.md` 1절).
 
-⚠️ **`secret`은 `value`를 응답에 담지 않고 저장하지도 않는다.** `complete` 요청에만 실려
-검증되고 버려진다.
+⚠️ **`secret`·`challenge_id`·`signature`는 `value`를 응답에 담지 않고 저장하지도 않는다.**
+`complete` 요청에만 실려 검증되고 버려진다.
 
 ### 1-3. 채우고 제출하는 경로
 
@@ -161,7 +177,7 @@ POST  /actions/{action_progress_id}/complete { }                   → 202 + 폴
 | `FIN_14_GUIDE` | TASK_STEP | `topic?` | `envelope` | false |
 | `LIFE_01_SCHEDULE` | TASK_STEP | `title` `date` (`time?` `place?`) | `envelope` | **true** |
 | `LIFE_04_SCHEDULE_EDIT` | TASK_STEP | `schedule` | `envelope` | **true** |
-| `SELF_AUTH` | GATE | `method` `secret` | **`sync_4xx`** | false |
+| `SELF_AUTH` | GATE | `method` + PIN: `secret` / 생체: `challenge_id` `signature` | **`sync_4xx`** | false |
 | `PHONE_VERIFY` | GATE | `phone_number` `otp_code` | **`sync_4xx`** | false |
 | `PLACE_SEARCH` | GATE | `selected_org_id`(choice) | `envelope` | false |
 | `CERT_AUTH` | GATE | 해커톤: `PHONE_VERIFY`로 대체 | — | false |
