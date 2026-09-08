@@ -166,8 +166,8 @@ POST  /actions/{action_progress_id}/complete { }                   → 202 + 폴
 | `FIN_04_TRANSFER` | TASK_STEP | `recipient` `amount` | `envelope` | false |
 | `FIN_05_BILLPAY` | TASK_STEP | `payee` `amount` | `envelope` | false |
 | `FIN_06_AUTOPAY` | TASK_STEP | `payee` `amount` `cycle` | `envelope` | false |
-| `FIN_07_REISSUE_APPLY` | TASK_STEP | (없음) | `envelope` | false |
-| `FIN_07_REISSUE_PICKUP` | TASK_STEP | (없음) — `feasible='N'`, **와이어에 안 나감** | — | false |
+| `FIN_07_REISSUE_APPLY` | TASK_STEP | (없음) — `feasible='N'`, **와이어에 안 나감** | — | false |
+| `FIN_07_REISSUE_PICKUP` | TASK_STEP | (사용 안 함 — FR-S-FIN-07이 완전대면 1단계로 통합되며 흡수됨) | — | false |
 | `FIN_08_CONSULT_PRODUCT` | TASK_STEP | `topic?` `preferred_at?` — `feasible='N'` | — | false |
 | `FIN_09_CONSULT_LOAN` | TASK_STEP | 위와 같음 — `feasible='N'` | — | false |
 | `FIN_10_CONSULT_GENERAL` | TASK_STEP | 위와 같음 — `feasible='N'` | — | false |
@@ -275,6 +275,11 @@ POST  /actions/{action_progress_id}/complete { }                   → 202 + 폴
 - `continue`를 고르면 **같은 업무 인스턴스 안에서는 다시 제안하지 않는다.**
 
 ### 2-4. `VISIT_REQUIRED`
+
+> 🔲 2026-09-08 기준 이 state를 실제로 발생시키는 `FR-S-` 업무유형이 없다 — 유일한 사례였던
+> `FR-S-FIN-07`(통장 재발급)이 혼합형에서 완전대면 1단계로 바뀌면서 "이미 끝난 원격 단계"가
+> 없어졌기 때문이다(`FR-S-FIN-07`은 이제 `RESERVATION_DRAFT_READY`로 바로 간다). 앞으로
+> 원격 신청 + 대면 수령 구조의 업무가 다시 생기면 재사용한다 — 스키마는 유지한다.
 
 ```jsonc
 {

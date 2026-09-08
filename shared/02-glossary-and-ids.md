@@ -56,8 +56,8 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 | `FIN_04_TRANSFER` | `FR-S-FIN-04` 송금 | `recipient` `amount` | `SELF_AUTH` | Y | `envelope` |
 | `FIN_05_BILLPAY` | `FR-S-FIN-05` 공과금 납부 | `payee` `amount` | `SELF_AUTH` | Y | `envelope` |
 | `FIN_06_AUTOPAY` | `FR-S-FIN-06` 자동이체 | `payee` `amount` `cycle` | `SELF_AUTH` | Y | `envelope` |
-| `FIN_07_REISSUE_APPLY` | `FR-S-FIN-07` 통장 재발급 **단계1(신청)** | (없음) | `SELF_AUTH` | Y | `envelope` |
-| `FIN_07_REISSUE_PICKUP` | `FR-S-FIN-07` **단계2(실물 수령)** | (없음) | 없음 | **N** | — |
+| `FIN_07_REISSUE_APPLY` | `FR-S-FIN-07` 통장 재발급 (완전대면 1단계) | (없음) | 없음 | **N** | — |
+| `FIN_07_REISSUE_PICKUP` | (사용 안 함 — FR-S-FIN-07이 완전대면 1단계로 통합되며 흡수됨) | — | — | **N** | — |
 | `FIN_08_CONSULT_PRODUCT` | `FR-S-FIN-08` 상품 상담 | (없음 — `topic`·`preferred_at` 선택) | 없음 | **N** | — |
 | `FIN_09_CONSULT_LOAN` | `FR-S-FIN-09` 대출 상담 | 위와 같음 | 없음 | **N** | — |
 | `FIN_10_CONSULT_GENERAL` | `FR-S-FIN-10` 기타 창구 상담 | 위와 같음 | 없음 | **N** | — |
@@ -68,8 +68,10 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 | `LIFE_01_SCHEDULE` | `FR-S-LIFE-01` 생활 일정 등록 | `title` `date` (`time`·`place` 선택) | 없음 | Y | `envelope` |
 | `LIFE_04_SCHEDULE_EDIT` | `FR-S-LIFE-04` 생활 일정 수정/삭제 | `schedule` | 없음 | Y | `envelope` |
 
-**진입 action은 16개**(업무유형 16종 각 1개)이고 여기에 `FIN_07_REISSUE_PICKUP`(2단계)이
-더해져 **17행**이다.
+**진입 action은 16개**(업무유형 16종 각 1개)이다. `FIN_07_REISSUE_PICKUP`은 더 이상 어떤
+`TASK_STEP`에서도 참조되지 않아(FR-S-FIN-07 완전대면 1단계 전환, 2026-09-08) 표에는 남아
+있지만 진입 action 수에는 포함하지 않는다 — `VIDEO_CALL`·`E_SIGNATURE`와 같은 "row만 있고
+와이어에 안 나가는" 미사용 취급이다.
 
 🔲 `FIN_08_CONSULT_PRODUCT`·`FIN_10_CONSULT_GENERAL`의 이름이 업무 마스터 표의 업무명
 (`예금만기·상속신탁 상담 예약` / `신규 보험 가입 상담 예약`)과 정확히 맞지 않는다.
