@@ -36,10 +36,19 @@
 // 200
 { "sent_at": "2026-09-06T14:02:11+09:00", "expires_in": 180, "resend_after_sec": 30 }
 ```
-실패: `400 VALIDATION_ERROR`(번호 형식) · `502 UPSTREAM_ERROR`(SOLAPI 실패)
+실패:
+- `400 VALIDATION_ERROR` — 번호 형식(**`01[0-9]{8,9}`**), 또는 `resend_after_sec`(30초)
+  안에 다시 요청했을 때. **재발송 전용 에러 코드는 만들지 않는다** — 클라이언트가 버튼을
+  너무 일찍 누른 것이므로 클라이언트 오류로 분류한다.
+- `504 UPSTREAM_TIMEOUT` — SOLAPI 5초 타임아웃.
+- `502 UPSTREAM_ERROR` — 그 밖의 SOLAPI 실패(발신번호 미등록·잘못된 요청 등).
 
 > ⚠️ **OTP는 서버가 만들고 검증한다.** SOLAPI는 문자를 전달하는 채널일 뿐이다.
 > 코드 생성 · 3분 보관 · 비교가 전부 우리 서버 몫.
+>
+> **`X-Device-Id`는 가입 전 구간에도 보낸다.** 다만 기기 등록 자체가 가입 시점에 생기므로
+> 서버는 이 구간에서 헤더를 받아 로그에만 남기고 **검증하지 않는다** — 검증은 가입 이후
+> 구간부터다.
 
 #### `POST /auth/sms/verify` — 인증번호 검증 · `FR-C-AUTH-03`
 ```jsonc
@@ -704,16 +713,19 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
 
 ---
 
-## 8. 화면 ↔ 엔드포인트 대응 (22개 전부, 누락 없음)
+## 8. 화면 ↔ 엔드포인트 대응 (25개 전부, 누락 없음)
 
 | 화면 | 호출 |
 |---|---|
 | `S-LOGIN` | `/auth/login/pin`, `/auth/login/biometric/*`, `/auth/sms/send` |
 | `S-SMS-VERIFY` | `/auth/sms/send`, `/auth/sms/verify` → `/auth/signup` 또는 `/auth/login/sms` |
+| `S-SIGNUP` | `POST /auth/signup` — 이름·거주지역을 함께 싣는다 (1-1절) |
 | `S-PIN-SETUP` | `/auth/credentials/pin`, `/auth/credentials/biometric` |
+| `S-BIOMETRIC-SETUP` | `POST /auth/credentials/biometric` |
 | `S-HOME-SENIOR` | `/schedules`, `/reservations` (대화는 첫 발화 시 자동 시작) |
 | `S-ACCOUNT-LINK-INTRO` | (화면 전용) |
 | `S-ACCOUNT-LIST` | `/accounts/linkable`, `/accounts/link` |
+| `S-ACCOUNT-LINK-COMPLETE` | (없음 — 연동 결과 표시만) |
 | `S-REAUTH-NOTICE` | `/accounts/consents/transfer` |
 | `S-SENSITIVE-REAUTH` | `/auth/step-up` |
 | `S-TASK-SLOT` | `GET /actions/{id}`, `PATCH /actions/{id}/fields`, `POST /actions/{id}/complete`, `POST /actions/{id}/help` |

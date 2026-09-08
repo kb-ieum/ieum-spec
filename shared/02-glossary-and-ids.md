@@ -93,16 +93,19 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 
 ---
 
-## 3. 화면 ID 22개
+## 3. 화면 ID 25개
 
 | ID | 이름 | 라우트 | 레인 |
 |---|---|---|---|
 | `S-LOGIN` | 로그인 | `/login` | F2 |
 | `S-SMS-VERIFY` | SMS 인증 (가입·로그인·계좌연동 공용) | `/sms-verify` | F2 |
+| `S-SIGNUP` | 회원가입 정보 입력 (이름 → 거주지역 → 동의) | `/signup` | F2 |
 | `S-PIN-SETUP` | PIN(및 생체) 등록 | `/pin-setup` | F2 |
+| `S-BIOMETRIC-SETUP` | 생체 인증수단 등록 | `/biometric-setup` | F2 |
 | `S-HOME-SENIOR` | 홈 | `/` | F2 |
 | `S-ACCOUNT-LINK-INTRO` | 계좌 연동 시작 안내 | `/account/link-intro` | F2 |
 | `S-ACCOUNT-LIST` | 연동 가능 계좌 선택 | `/account/list` | F2 |
+| `S-ACCOUNT-LINK-COMPLETE` | 계좌 연결 완료 | `/account/link/complete` | F2 |
 | `S-REAUTH-NOTICE` | 출금동의 재동의 안내 | `/account/reauth` | F2 |
 | `S-TASK-SLOT` | 업무 진입 화면 (송금·공과금·자동이체 공용) | `/task/transfer` `/task/bill` `/task/autopay` | **F1** |
 | `S-SENSITIVE-REAUTH` | 민감정보 재인증 (다이얼로그) | — | **F1** |
@@ -121,6 +124,14 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 | `S-CHANNEL-SWITCH-SUGGEST` | 대면 전환 제안 | `/talk/switch` | **F1** |
 
 추가로 라우트만 있는 **대화 화면** `/talk` (F1). 화면 ID가 아니라 앱 셸이다.
+
+> **2026-09-08 — 22개 → 25개.** `S-SIGNUP`·`S-BIOMETRIC-SETUP`은 노션 「4. 유저 플로우 &
+> 화면」에 화면으로 서술돼 있는데 이 표에만 빠져 있었다(앱은 이미 구현 — 이슈 #24·#25).
+> `S-ACCOUNT-LINK-COMPLETE`는 앱이 만든 화면을 정본으로 올린 것이다.
+>
+> 🔲 `S-SPLASH`(`/splash`)는 라우트가 있고 `shared/07-constants.md` 10절에 최소 노출
+> 시간(1.2초)까지 있는데 이 표에 없다. 26번째 화면 ID로 넣을지 아직 안 정했다 —
+> 2026-09-07 결정(이슈 #22)에서는 "명세 화면 목록에 없는 앱 내부 라우트"로 뒀다.
 
 ---
 
