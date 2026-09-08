@@ -117,7 +117,7 @@ FR-C-CHN-03 단계 실행 ─────→ 방문 필요 단계 목록
 | `FR-S-FIN-04` | 송금 | FIN | B | 1 | `FIN_04_TRANSFER` | `recipient` `amount` | `SELF_AUTH` | 완전비대면 | **6** |
 | `FR-S-FIN-05` | 공과금 납부 | FIN | B | 1 | `FIN_05_BILLPAY` | `payee` `amount` | `SELF_AUTH` | 완전비대면 | **6** |
 | `FR-S-FIN-06` | 자동이체 등록/변경/해지 | FIN | B | 1 | `FIN_06_AUTOPAY` | `payee` `amount` `cycle` | `SELF_AUTH` | 완전비대면 | **8** |
-| **`FR-S-FIN-07`** | **통장 재발급** | FIN | C | **2** | 단계1 `FIN_07_REISSUE_APPLY` / 단계2 `FIN_07_REISSUE_PICKUP` | 둘 다 없음 | 단계1 `SELF_AUTH` | **혼합형** | 단계1 = **2** |
+| `FR-S-FIN-07` | 통장 재발급 | FIN | C | 1 | `FIN_07_REISSUE_APPLY` | (없음) | 없음 | **완전대면(고정)** | — |
 | `FR-S-FIN-08` | 예금만기·상속신탁 상담 예약 | FIN | C | 1 | `FIN_08_CONSULT_PRODUCT` | `topic?` `preferred_at?` | 없음 | **완전대면(고정)** | — |
 | `FR-S-FIN-09` | 대출 상담 예약 | FIN | C | 1 | `FIN_09_CONSULT_LOAN` | `topic?` `preferred_at?` | 없음 | **완전대면(고정)** | — |
 | `FR-S-FIN-10` | 신규 보험 가입 상담 예약 | FIN | C | 1 | `FIN_10_CONSULT_GENERAL` | `topic?` `preferred_at?` | 없음 | **완전대면(고정)** | — |
@@ -128,8 +128,9 @@ FR-C-CHN-03 단계 실행 ─────→ 방문 필요 단계 목록
 | `FR-S-LIFE-01` | 생활 일정 등록 | **LIFE** | — | 1 | `LIFE_01_SCHEDULE` | `title` `date` `time?` `place?` | 없음 | **해당 없음 (1-0)** | **해당 없음** |
 | `FR-S-LIFE-04` | 생활 일정 수정/삭제 | **LIFE** | — | 1 | `LIFE_04_SCHEDULE_EDIT` | `schedule` | 없음 | **해당 없음 (1-0)** | **해당 없음** |
 
-★ **업무유형 16종 = 진입 action 16개**, 여기에 `FIN_07_REISSUE_PICKUP`(2단계)이 더해져
-`ACTION_MASTER`의 `family='TASK_STEP'` 행은 **17개**다.
+★ **업무유형 16종 = 진입 action 16개**다. `FIN_07_REISSUE_PICKUP`은 `FR-S-FIN-07`이
+완전대면 1단계로 바뀌며(2026-09-08) 더 이상 어떤 `TASK_STEP`에서도 쓰이지 않지만,
+`ACTION_MASTER`의 `family='TASK_STEP'` 행 자체는 (미사용 포함) 여전히 **17개**다.
 
 ⚠️ **조회 3종(`FIN-01~03`)에도 `SELF_AUTH` 게이트가 붙는다** — 민감정보 게이트
 (`FR-C-AUTH-06`, 5분)와는 별개 계층이 아니라, 조회 진입 전에 게이트를 확인하는 자리가
@@ -150,7 +151,7 @@ action 모델에서 이렇게 표현된다는 뜻이다. 게이트가 5분 이�
 | `FR-S-FIN-04` | `recipient` · `amount` | 받는 분 · 보낼 금액 | ref · money |
 | `FR-S-FIN-05` | `payee` · `amount` | 납부기관 · 금액 | ref · money |
 | `FR-S-FIN-06` | `payee` · `amount` · `cycle` | 대상기관 · 금액 · 주기 | ref · money · enum |
-| `FR-S-FIN-07` | (없음) — 단계1·단계2 모두 0필드 | | |
+| `FR-S-FIN-07` | (없음) | | |
 | `FR-S-FIN-08` | `topic`? · `preferred_at`? | 상담 내용 · 희망일시 | text · datetime |
 | `FR-S-FIN-09` | `topic`? · `preferred_at`? | 상담 내용 · 희망일시 | text · datetime |
 | `FR-S-FIN-10` | `topic`? · `preferred_at`? | 상담 내용 · 희망일시 | text · datetime |
@@ -178,7 +179,7 @@ action 모델에서 이렇게 표현된다는 뜻이다. 게이트가 5분 이�
 
 | 대면 단계 | 소요 | 슬롯 칸 |
 |---|---:|---:|
-| FIN-07 단계2 (통장 실물 수령) | 10분 | 1 |
+| FIN-07 (통장 재발급, 완전대면 1단계) | 10분 | 1 |
 | FIN-08 (예금만기/상속·신탁 상담) | 30분 | 1 |
 | FIN-09 (대출 상담) | 45분 | **2** |
 | FIN-10 (신규 보험 가입 상담) | 30분 | 1 |
@@ -286,4 +287,3 @@ PIN 입력 → 결과 반환                       (대화 기록에 새 row를 
 아무것도 남기지 않는다.)
 
 ---
-
