@@ -670,13 +670,13 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
 // 200
 { "favorites": [ { "favorite_id": "fv_...", "alias": "딸", "bank_name": "국민은행",
                    "account_number_masked": "1234-**-****78",
-                   "holder_name": "홍○○", "created_at": "..." } ] }
+                   "holder_name": "홍길동", "created_at": "..." } ] }
 ```
 
 #### `POST /favorites` · `FR-S-FIN-11`
 ```jsonc
 // 요청 { "alias": "딸", "bank_code": "004", "account_number": "123456789012" }
-// 201  { "favorite_id": "fv_...", "alias": "딸", "holder_name": "홍○○", ... }
+// 201  { "favorite_id": "fv_...", "alias": "딸", "holder_name": "홍길동", ... }
 ```
 ⚠️ 서버가 **계좌실명조회로 예금주명을 확인한 뒤** 저장한다 — 이후 송금에서 이 별칭이
 재확인 없이 쓰이므로 등록 시점에 확인해야 한다.
