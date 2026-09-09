@@ -110,7 +110,7 @@ TTS가 말하는 값과 화면 값이 갈라진다. `*_display` 필드가 붙은
 | `action` | 열고 → 값 채우고 → 제출 | **있음** (`/actions/{id}/complete`) | `ACTION_MASTER.action_id` |
 | `state` | 보여주고, 선택지가 있으면 고르게 | **없음** | 상태 코드 |
 
-`state`의 코드: `INQUIRY_COMPLETED` · `REAUTH_REQUIRED` · `CHANNEL_SWITCH_SUGGESTED` ·
+`state`의 코드: `INQUIRY_COMPLETED` · `TRANSFER_COMPLETED` · `REAUTH_REQUIRED` · `CHANNEL_SWITCH_SUGGESTED` ·
 `VISIT_REQUIRED` · `RESERVATION_DRAFT_READY`.
 
 ★ **화면 ID는 어디에도 나오지 않는다.** 서버는 무엇을 해야 하는지를 말하고, 그것을 어느

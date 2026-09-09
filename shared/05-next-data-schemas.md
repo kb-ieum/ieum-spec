@@ -198,6 +198,7 @@ POST  /actions/{action_progress_id}/complete { }                   → 202 + 폴
 | `id` | 발생 조건 | 앱이 여는 화면 (참고 — 계약이 아니다) |
 |---|---|---|
 | `INQUIRY_COMPLETED` | 조회형 업무 완료 | `S-INQUIRY-RESULT` |
+| `TRANSFER_COMPLETED` | FIN-04 송금 정상 완료 | `S-TRANSFER-COMPLETE` |
 | `REAUTH_REQUIRED` | 민감정보 게이트 5분 초과 | `S-SENSITIVE-REAUTH` |
 | `CHANNEL_SWITCH_SUGGESTED` | CHN-02 점수 임계값 미만 | `S-CHANNEL-SWITCH-SUGGEST` |
 | `VISIT_REQUIRED` | 대면 단계 도달 (`feasible='N'`) | `S-VISIT-PACKAGE` |
@@ -236,7 +237,36 @@ POST  /actions/{action_progress_id}/complete { }                   → 202 + 폴
 `actions[].id`(`confirm`)와 같은 성격이다. **막다른 화면을 만들지 않는다**는 원칙에 따라
 빈 결과에도 반드시 다음 행동이 붙는다.
 
-### 2-2. `REAUTH_REQUIRED`
+### 2-2. `TRANSFER_COMPLETED`
+
+정상 송금 성공에만 반환한다. 앱은 `status: "ready"`가 아니라 이 state로 송금 성공을
+판별하고, `data`의 표시 문자열을 그대로 완료 화면에 그린다.
+
+```jsonc
+{
+  "kind": "state", "id": "TRANSFER_COMPLETED",
+  "data": {
+    "recipient_name": "홍길동",
+    "amount_display": "50,000원",
+    "source_account_display": "국민은행 입출금통장 1234-****-6789",
+    "balance_after_display": "1,230,000원",
+    "transaction_date_display": "9월 9일 오후 3:20"
+  }
+}
+```
+
+| 필드 | 타입 | 필수 | 설명 |
+|---|---|---:|---|
+| `recipient_name` | string | Y | 계좌실명조회 또는 즐겨찾기에서 확정된 수취인 이름 |
+| `amount_display` | string | Y | 표시용 송금액 |
+| `source_account_display` | string | Y | 은행·계좌 종류·마스킹된 계좌번호를 합친 표시값 |
+| `balance_after_display` | string | Y | 표시용 송금 후 잔액 |
+| `transaction_date_display` | string | Y | 서울 시간대 기준 표시용 거래 시각 |
+
+완료된 action이므로 대화 응답의 `context`는 생략한다. `failed`·`unknown`에는 이 state를
+반환하지 않는다.
+
+### 2-3. `REAUTH_REQUIRED`
 
 ```jsonc
 {
@@ -253,7 +283,7 @@ POST  /actions/{action_progress_id}/complete { }                   → 202 + 폴
 > **같은 조건이라 같은 이름을 쓴다.** 두 경로의 처리 방식만 다르다 —
 > 대화 경로는 재전송 없음, 리소스 경로는 원 요청 재시도.
 
-### 2-3. `CHANNEL_SWITCH_SUGGESTED` ⚠️ 문구가 가장 조심스럽다
+### 2-4. `CHANNEL_SWITCH_SUGGESTED` ⚠️ 문구가 가장 조심스럽다
 
 ```jsonc
 {
@@ -274,7 +304,7 @@ POST  /actions/{action_progress_id}/complete { }                   → 202 + 폴
   처리를 타야 한다.
 - `continue`를 고르면 **같은 업무 인스턴스 안에서는 다시 제안하지 않는다.**
 
-### 2-4. `VISIT_REQUIRED`
+### 2-5. `VISIT_REQUIRED`
 
 > 🔲 2026-09-08 기준 이 state를 실제로 발생시키는 `FR-S-` 업무유형이 없다 — 유일한 사례였던
 > `FR-S-FIN-07`(통장 재발급)이 혼합형에서 완전대면 1단계로 바뀌면서 "이미 끝난 원격 단계"가
@@ -299,7 +329,7 @@ POST  /actions/{action_progress_id}/complete { }                   → 202 + 폴
 `draft_ready: false`면 초안 생성 실패(거주지 미등록·전 지점 만석) — 지점을 직접 고르는
 경로만 연다.
 
-### 2-5. `RESERVATION_DRAFT_READY`
+### 2-6. `RESERVATION_DRAFT_READY`
 
 `GET /reservations/draft` 응답과 **같은 draft 스키마**를 쓴다.
 

@@ -442,6 +442,33 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
   → 폴링 → 다음 action 또는 state 또는 next:null
 ```
 
+FIN-04 송금이 정상 완료되면 프론트가 완료 화면을 구성할 수 있도록
+`TRANSFER_COMPLETED` state를 반환한다. `status: "ready"`는 폴링 결과가 준비됐다는 뜻이지
+송금 성공 상태가 아니므로, 앱은 `next.id`로 송금 완료를 판별한다.
+
+```jsonc
+{
+  "status": "ready",
+  "message": "홍길동님께 50,000원을 보냈어요.",
+  "audio_url": null,
+  "next": {
+    "kind": "state",
+    "id": "TRANSFER_COMPLETED",
+    "data": {
+      "recipient_name": "홍길동",
+      "amount_display": "50,000원",
+      "source_account_display": "국민은행 입출금통장 1234-****-6789",
+      "balance_after_display": "1,230,000원",
+      "transaction_date_display": "9월 9일 오후 3:20"
+    }
+  }
+}
+```
+
+완료된 action이므로 `context`는 생략한다. `failed`·`unknown` 결과에는
+`TRANSFER_COMPLETED`를 반환하지 않는다. `unknown`의 사후 확정은 7-2절의
+`transfer_resolved` FCM 계약을 따른다.
+
 ★ **인증이 없는 업무에도 이 지점이 존재한다.** `FR-S-FIN-11/12/13`, `FR-S-LIFE-01/04`는
 게이트가 없어 이전 구조에서는 실행 전 확인이 **구조적으로 발동하지 못했다.** `complete`가
 그 구멍을 메운다.
@@ -749,6 +776,7 @@ Android(Keystore) ↔ 서버(Java)가 같은 바이트를 검증하도록 고정
 | `S-INQUIRY-RESULT` | 대화 응답의 `next.data` — 또는 `/accounts`·`/cards`·`/insurances` 직접 |
 | `S-FAVORITE-MANAGE` | `/favorites` (GET/POST/DELETE) |
 | `S-TASK-SLOT`(실행 전 확인 상태) | `/actions/{id}/complete` |
+| `S-TRANSFER-COMPLETE` | 대화 응답의 `next{id:"TRANSFER_COMPLETED"}.data` |
 | `S-VISIT-PACKAGE` | 대화 응답의 `next.data` |
 | `S-RESERVATION-DETAIL` | `/reservations/draft` (GET/PATCH), `/reservations` (POST) |
 | `S-BRANCH-SELECT` | `/branches?lat=&lng=`, `/actions/{id}/complete` |
