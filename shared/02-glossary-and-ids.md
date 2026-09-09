@@ -95,7 +95,7 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 
 ---
 
-## 3. 화면 ID 24개
+## 3. 화면 ID 25개
 
 | ID | 이름 | 라우트 | 레인 |
 |---|---|---|---|
@@ -115,6 +115,7 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 | `S-LOGOUT-CONFIRM` | 로그아웃 확인 (다이얼로그) | — | F2 |
 | `S-INQUIRY-RESULT` | 조회 결과 (계좌/카드/보험 공용) | `/inquiry` | F2 |
 | `S-FAVORITE-MANAGE` | 즐겨찾는 수취인 관리 | `/settings/favorites` | F2 |
+| `S-TRANSFER-COMPLETE` | 송금 완료 | — | **F1** |
 | `S-VISIT-PACKAGE` | 방문 패키지 안내 | `/visit-package` | F2 |
 | `S-RESERVATION-DETAIL` | 예약 확인·수정·신청 | `/reservations/draft` | F2 |
 | `S-BRANCH-SELECT` | 지점 선택 | `/reservations/draft/branch` | F2 |
@@ -129,6 +130,8 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 > **2026-09-08 — 22개 → 25개.** `S-SIGNUP`·`S-BIOMETRIC-SETUP`은 노션 「4. 유저 플로우 &
 > 화면」에 화면으로 서술돼 있는데 이 표에만 빠져 있었다(앱은 이미 구현 — 이슈 #24·#25).
 > `S-ACCOUNT-LINK-COMPLETE`는 앱이 만든 화면을 정본으로 올린 것이다.
+> **2026-09-09 — 25개.** `S-TRANSFER-COMPLETE`는 FIN-04 정상 완료 결과를 표시하는
+> 화면으로 추가했다. 라우트는 프론트엔드에서 확정되지 않아 명세에서 정하지 않는다.
 >
 > 🔲 `S-SPLASH`(`/splash`)는 라우트가 있고 `shared/07-constants.md` 10절에 최소 노출
 > 시간(1.2초)까지 있는데 이 표에 없다. 26번째 화면 ID로 넣을지 아직 안 정했다 —
@@ -187,7 +190,7 @@ FR 도메인: `AUTH` / `CONV` / `CHN` / `FIN` / `LIFE` / `GRD` / `VISIT`
 | `ACTION_MASTER.feasible` | `Y` · `N` (`N`이면 대면 판정 + 클라이언트에 안 내려감) |
 | `ACTION_MASTER.voice_confirm` | `true` · `false` (기본 `false`) — `true`인 action의 진입 화면에서만 마이크가 열린다 |
 | `next.data.voice_confirm` | `true` · `false` — 위 컬럼을 그대로 실어 보낸다 |
-| `next.kind="state"`의 `id` | `INQUIRY_COMPLETED` · `REAUTH_REQUIRED` · `CHANNEL_SWITCH_SUGGESTED` · `VISIT_REQUIRED` · `RESERVATION_DRAFT_READY` |
+| `next.kind="state"`의 `id` | `INQUIRY_COMPLETED` · `TRANSFER_COMPLETED` · `REAUTH_REQUIRED` · `CHANNEL_SWITCH_SUGGESTED` · `VISIT_REQUIRED` · `RESERVATION_DRAFT_READY` |
 | `next.kind` | `action` · `state` |
 | `distance_origin` | `device` · `home` |
 | FCM `type` | `schedule_reminder` · `transfer_resolved` |
