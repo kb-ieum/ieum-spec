@@ -36,7 +36,7 @@
     "voice_confirm": false,                        // ★ ACTION_MASTER.voice_confirm 그대로
     "fields": [
       { "key": "recipient", "label": "받는 분", "type": "ref",
-        "value": "acc_88", "display": "딸 (홍○○)", "required": true, "filled_via": "touch" },
+        "value": "acc_88", "display": "딸 (홍길동)", "required": true, "filled_via": "touch" },
       { "key": "amount",    "label": "보낼 금액", "type": "money",
         "value": null,     "display": null,        "required": true, "filled_via": null }
     ],
@@ -53,7 +53,7 @@
   "data": {
     "label": "본인 확인",
     "summary": [                                   // 확인시켜 줄 값 (읽기 전용)
-      { "label": "받는 분",      "value": "딸 (홍○○)" },
+      { "label": "받는 분",      "value": "딸 (홍길동)" },
       { "label": "보낼 금액",    "value": "50,000원" },
       { "label": "보낸 뒤 잔액", "value": "270,000원" }
     ],
